@@ -260,10 +260,18 @@ Mar 19 16:47:49 test sshd[5672]: Disconnecting invalid user admin 192.0.2.117 po
 # failJSON: { "time": "2005-03-19T16:47:50", "match": false, "desc": "Disconnected during preauth phase (no failure in normal mode)" }
 Mar 19 16:47:50 srv sshd[5672]: Disconnected from authenticating user admin 192.0.2.6 port 33553 [preauth]
 
-# failJSON: { "time": "2005-03-20T10:15:20", "match": true, "host": "192.0.2.118", "user": "x from 192.0.2.1 port 1 ssh2: y", "desc": "Injection on username with colon (pure synthetic - artificially constructed, impossible in the reality, GHSA-mqrh-8459-h86g)" }
-Mar 20 10:15:20 srv sshd[6721]: Failed password for invalid user x from 192.0.2.1 port 1 ssh2: y from 192.0.2.118 port 40000 ssh2
-# failJSON: { "time": "2005-03-20T10:15:20", "match": true, "host": "192.0.2.118", "user": "x from 192.0.2.1 port 1 ssh2: y", "desc": "Injection on username with colon (pure synthetic - artificially constructed, impossible in the reality, GHSA-mqrh-8459-h86g)" }
-Mar 20 10:15:20 srv sshd[6721]: Failed publickey for invalid user x from 192.0.2.1 port 1 ssh2: y from 192.0.2.118 port 40000 ssh2: ED25519 SHA256:...
+# failJSON: { "time": "2005-03-19T17:17:10", "match": true , "user": "a b", "host": "192.0.2.118", "desc": "Failure: attempt invalid user" }
+Mar 19 17:17:10 test sshd[5673]: Invalid user a b from 192.0.2.118 port 4444
+# failJSON: { "time": "2005-03-19T17:17:10", "match": true , "user": "a b", "host": "192.0.2.118", "desc": "Injection on service name, using `[ 127.0.0.1: q` (GHSA-c7qv-j2j6-2rv9)" }
+Mar 19 17:17:10 host sshd[5673]: Disconnecting invalid user a b 192.0.2.118 port 4444: Change of username or service not allowed: (a b,s) -> (a b,[ 127.0.0.1: q) [preauth]
+# failJSON: { "time": "2005-03-19T17:17:11", "match": true , "user": "a b", "host": "192.0.2.118", "desc": "Injection on service name, using `) 127.0.0.1: q` (GHSA-c7qv-j2j6-2rv9)" }
+Mar 19 17:17:11 host sshd[5673]: Disconnecting invalid user a b 192.0.2.118 port 4444: Change of username or service not allowed: (a b,s) -> (a b,) 127.0.0.1: q) [preauth]
+
+# Injection attempts with user `x from 192.0.2.1 port 1 ssh2: y` (truncated to colon after ssh2 in openssh)
+# failJSON: { "time": "2005-03-20T10:15:20", "match": true, "host": "192.0.2.118", "user": "x from 192.0.2.1 port 1 ssh2", "desc": "Injection on username with colon (truncated to colon after ssh2 in openssh, GHSA-mqrh-8459-h86g)" }
+Mar 20 10:15:20 srv sshd[6721]: Failed password for invalid user x from 192.0.2.1 port 1 ssh2 from 192.0.2.118 port 40000 ssh2
+# failJSON: { "time": "2005-03-20T10:15:20", "match": true, "host": "192.0.2.118", "user": "x from 192.0.2.1 port 1 ssh2", "desc": "Injection on username with colon (truncated to colon after ssh2 in openssh, GHSA-mqrh-8459-h86g)" }
+Mar 20 10:15:20 srv sshd[6721]: Failed publickey for invalid user x from 192.0.2.1 port 1 ssh2 from 192.0.2.118 port 40000 ssh2: ED25519 SHA256:...
 
 # failJSON: { "time": "2005-03-20T10:15:21", "match": true, "host": "192.0.2.119", "desc": "Injection on username with defense-in-depth synthetic test to cover polynomial slowdown immunity" }
 Mar 20 10:15:21 srv sshd[6722]: Failed password for invalid user                                                    from 192.0.2.119 port 20000 ssh2:                                                    !
@@ -352,6 +360,9 @@ Jun  6 04:17:09 host sshd[1189074]: Connection closed by invalid user  192.0.2.6
 
 # failJSON: { "time": "2005-06-06T04:17:10", "match": true , "host": "192.0.2.77", "dns": null, "user": "x 192.0.2.1 on", "desc": "Injecting on username 'x 192.0.2.1 on'" }
 Jun  6 04:17:10 host sshd[1189075]: Connection closed by invalid user x 192.0.2.1 on 192.0.2.77 port 4444 [preauth]
+
+# failJSON: { "time": "2005-06-06T04:17:10", "match": true, "host": "192.0.2.6", "user": "a b", "desc": "Injection on service name (GHSA-c7qv-j2j6-2rv9)" }
+Jun  6 04:17:10 host sshd[1189075]: Disconnecting invalid user a b 192.0.2.6 port 4444: Change of username or service not allowed: (a b,s) -> (a b,[ 127.0.0.1: q) [preauth]
 
 # failJSON: { "match": false, "desc": "ddos-failure without IP, retarded, must be triggered with next (closed) message, gh-3086"}
 Jun  7 04:10:35 host sshd[424228]: error: kex_exchange_identification: Connection closed by remote host
