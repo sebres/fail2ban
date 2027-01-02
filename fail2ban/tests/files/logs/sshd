@@ -267,6 +267,11 @@ Mar 19 17:17:10 host sshd[5673]: Disconnecting invalid user a b 192.0.2.118 port
 # failJSON: { "time": "2005-03-19T17:17:11", "match": true , "user": "a b", "host": "192.0.2.118", "desc": "Injection on service name, using `) 127.0.0.1: q` (GHSA-c7qv-j2j6-2rv9)" }
 Mar 19 17:17:11 host sshd[5673]: Disconnecting invalid user a b 192.0.2.118 port 4444: Change of username or service not allowed: (a b,s) -> (a b,) 127.0.0.1: q) [preauth]
 
+# failJSON: { "time": "2005-03-19T17:18:01", "match": false, "user": "x 127.0.0.1 y", "desc": "Synthetic failure without real IP to cover helper-RE on next line" }
+Mar 19 17:18:01 srv sshd[5674]: Disconnecting: Too many authentication failures for x 127.0.0.1 y [preauth]
+# failJSON: { "time": "2005-03-19T17:18:02", "match": true , "user": "x 127.0.0.1 y", "host": "192.0.2.117", "desc": "Helper-RE got real IP" }
+Mar 19 17:18:02 srv sshd[5674]: Connection closed by invalid user x 127.0.0.1 y 192.0.2.117 port 4444 [preauth]
+
 # Injection attempts with user `x from 192.0.2.1 port 1 ssh2: y` (truncated to colon after ssh2 in openssh)
 # failJSON: { "time": "2005-03-20T10:15:20", "match": true, "host": "192.0.2.118", "user": "x from 192.0.2.1 port 1 ssh2", "desc": "Injection on username with colon (truncated to colon after ssh2 in openssh, GHSA-mqrh-8459-h86g)" }
 Mar 20 10:15:20 srv sshd[6721]: Failed password for invalid user x from 192.0.2.1 port 1 ssh2 from 192.0.2.118 port 40000 ssh2
